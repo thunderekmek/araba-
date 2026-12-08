@@ -46,7 +46,7 @@ public final class DashboardRecentShelfView extends LinearLayout {
 		heading = new TextView(context);
 		heading.setTextSize(20);
 		heading.setTypeface(null, android.graphics.Typeface.BOLD);
-		heading.setTextColor(MediaHubStyle.color(context, android.R.attr.textColorPrimary, 0xFFF2F5FB));
+		heading.setTextColor(MediaHubStyle.color(context, android.R.attr.textColorPrimary, 0xFFFFFFFF));
 		heading.setGravity(Gravity.CENTER_VERTICAL);
 		heading.setMinimumHeight(dp(48));
 		heading.setFocusable(true);
@@ -56,7 +56,7 @@ public final class DashboardRecentShelfView extends LinearLayout {
 
 		empty = new TextView(context);
 		empty.setTextSize(14);
-		empty.setTextColor(MediaHubStyle.color(context, android.R.attr.textColorSecondary, 0xFFB2C1D8));
+		empty.setTextColor(MediaHubStyle.color(context, android.R.attr.textColorSecondary, 0xFF98989F));
 		empty.setPadding(dp(16), dp(20), dp(16), dp(20));
 		empty.setBackgroundResource(R.drawable.media_item_bg);
 		addView(empty, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
@@ -138,7 +138,7 @@ public final class DashboardRecentShelfView extends LinearLayout {
 			holder.item = item;
 			int request = generation;
 			holder.art.setImageResource(item.getIcon());
-			holder.art.setImageTintList(ColorStateList.valueOf(0xFF76DFC5));
+			holder.art.setImageTintList(ColorStateList.valueOf(MediaHubStyle.SYSTEM_BLUE));
 			holder.title.setText(item.getName());
 			holder.subtitle.setText(item.getParent() == null ? "" : item.getParent().getName());
 			holder.itemView.getLayoutParams().height = row.getLayoutParams().height;

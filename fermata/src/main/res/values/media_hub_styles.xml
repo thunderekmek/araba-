@@ -1,7 +1,9 @@
 <resources>
     <style name="MediaHub.Title" parent="TextAppearance.MaterialComponents.Subtitle1">
-        <item name="android:textSize">18sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">-0.01</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
     <style name="MediaHub.Caption" parent="TextAppearance.MaterialComponents.Caption">
@@ -9,7 +11,7 @@
         <item name="android:textColor">?android:attr/textColorSecondary</item>
     </style>
     <style name="MediaHub.PopupMenu" parent="Theme.Utils.Base.PopupMenuStyle">
-        <item name="itemPadding">16dp</item>
+        <item name="itemPadding">14dp</item>
         <item name="tint">?attr/colorAccent</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
         <item name="android:textAppearance">@style/MediaHub.Title</item>
@@ -37,11 +39,11 @@
     </style>
     <style name="MediaHub.DialogShape" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">32dp</item>
+        <item name="cornerSize">22dp</item>
     </style>
     <style name="MediaHub.DialogButton" parent="Theme.Utils.Base.AlertDialog.Button">
         <item name="android:minHeight">48dp</item>
-        <item name="cornerRadius">24dp</item>
+        <item name="cornerRadius">12dp</item>
         <item name="android:textColor">?attr/colorAccent</item>
         <item name="strokeColor">?attr/boxStrokeColor</item>
     </style>
@@ -51,7 +53,8 @@
     </style>
     <style name="MediaHub.ToolBarTitle" parent="Theme.Utils.Base.ToolBarTextAppearance">
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:letterSpacing">-0.02</item>
     </style>
     <style name="MediaHub.Spinner" parent="Widget.AppCompat.Spinner">
         <item name="android:popupBackground">@drawable/media_hub_menu_bg</item>

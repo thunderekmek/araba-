@@ -14,8 +14,8 @@ public final class HomeButtonView extends AppCompatImageButton {
         setImageResource(R.drawable.home);
         setContentDescription(context.getString(R.string.home));
         setImageTintList(ColorStateList.valueOf(MediaHubStyle.color(context,
-                android.R.attr.textColorPrimary, 0xFFF3EFE7)));
-        setBackground(MediaHubStyle.card(context, 0xFF76DFC5, false));
+                android.R.attr.textColorPrimary, 0xFFFFFFFF)));
+        setBackground(MediaHubStyle.card(context, MediaHubStyle.SYSTEM_BLUE, false));
         int padding = Math.round(13 * getResources().getDisplayMetrics().density);
         setPadding(padding, padding, padding, padding);
         setFocusable(true);

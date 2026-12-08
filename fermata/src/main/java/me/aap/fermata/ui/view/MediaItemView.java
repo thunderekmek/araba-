@@ -310,7 +310,7 @@ public class MediaItemView extends ConstraintLayout
 		iconTint = ColorStateList.valueOf(MediaHubStyle.routeAccent(a));
 		boolean sourceHeader = !a.isGridView() && isTvSourceItem(item);
 		ImageView icon = getIcon();
-		icon.setBackground(MediaHubStyle.badge(getContext(), MediaHubStyle.routeAccent(a)));
+		icon.setBackground(MediaHubStyle.softBadge(getContext(), MediaHubStyle.routeAccent(a)));
 
 		if (sourceHeader) {
 			setMinimumHeight(toIntPx(getContext(), 96));

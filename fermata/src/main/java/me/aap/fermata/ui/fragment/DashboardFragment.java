@@ -559,15 +559,15 @@ public class DashboardFragment extends MainActivityFragment
 				android.graphics.drawable.Drawable originalIcon =
                         DashboardArtwork.icon(ctx, card.item.id,
                                 card.item.addonInfo == null ? null : AddonUiMetadata.role(card.item.addonInfo));
-                holder.icon.setImageTintList(originalIcon == null ? ColorStateList.valueOf(color) : null);
+                holder.icon.setImageTintList(originalIcon == null ? ColorStateList.valueOf(0xFFFFFFFF) : null);
                 if (originalIcon != null) holder.icon.setImageDrawable(originalIcon);
-				int pad = originalIcon == null ? (int) (3 * ctx.getResources().getDisplayMetrics().density) : 0;
+				int pad = originalIcon == null ? (int) (9 * ctx.getResources().getDisplayMetrics().density) : 0;
 				holder.icon.setPadding(pad, pad, pad, pad);
 				holder.icon.setBackground(originalIcon == null ? MediaHubStyle.badge(ctx, color) : null);
 				if (holder.heroArt != null) bindHeroArt(holder, card);
 			} else {
 				int tint = resolveColor(activity.getContext(),
-						com.google.android.material.R.attr.colorOnSecondary, 0xff7aa7ff);
+						com.google.android.material.R.attr.colorOnSecondary, MediaHubStyle.SYSTEM_BLUE);
 				holder.icon.setImageTintList(ColorStateList.valueOf(tint));
 				holder.icon.setBackground(null);
 			}

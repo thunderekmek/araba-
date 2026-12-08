@@ -22,77 +22,100 @@ public final class MediaHubStyle {
 	private MediaHubStyle() {
 	}
 
+	/* Apple sistem renkleri (iOS koyu mod). */
+	public static final int SYSTEM_BLUE = 0xFF0A84FF;
+	public static final int SYSTEM_RED = 0xFFFF453A;
+	public static final int SYSTEM_PINK = 0xFFFF375F;
+	public static final int SYSTEM_ORANGE = 0xFFFF9F0A;
+	public static final int SYSTEM_YELLOW = 0xFFFFD60A;
+	public static final int SYSTEM_GREEN = 0xFF30D158;
+	public static final int SYSTEM_TEAL = 0xFF64D2FF;
+	public static final int SYSTEM_INDIGO = 0xFF5E5CE6;
+	public static final int SYSTEM_PURPLE = 0xFFBF5AF2;
+	public static final int SYSTEM_GRAY = 0xFF8E8E93;
+
+	private static final int CARD_RADIUS = 20;
+	private static final int FEATURED_RADIUS = 26;
+	private static final int ICON_RADIUS = 12;
+	private static final int FOCUS_STROKE = 3;
+
 	public static int destinationAccent(int destination) {
-		if (destination == R.id.folders_fragment) return 0xFFFFC14D;
-		if (destination == R.id.favorites_fragment) return 0xFFFF4165;
-		if (destination == R.id.recent_fragment) return 0xFF76DFC5;
-		if (destination == R.id.playlists_fragment) return 0xFF9A83FF;
-		if (destination == R.id.dashboard_mirror_action) return 0xFFC084FC;
+		if (destination == R.id.folders_fragment) return SYSTEM_BLUE;
+		if (destination == R.id.favorites_fragment) return SYSTEM_PINK;
+		if (destination == R.id.recent_fragment) return SYSTEM_GRAY;
+		if (destination == R.id.playlists_fragment) return SYSTEM_INDIGO;
+		if (destination == R.id.dashboard_mirror_action) return SYSTEM_PURPLE;
 		AddonInfo info = AddonManager.get().getAddonInfo(destination);
 		if (info != null) {
-			if (info.hasCapability(AddonCapability.TV)) return 0xFF55B9FF;
-			if (info.hasCapability(AddonCapability.YOUTUBE)) return 0xFFFF263E;
-			if (info.hasCapability(AddonCapability.RADIO)) return 0xFFFF4165;
-			if (info.hasCapability(AddonCapability.PODCAST)) return 0xFFC084FC;
-			if (info.hasCapability(AddonCapability.AUDIOBOOK)) return 0xFF9A83FF;
-			if (info.hasCapability(AddonCapability.WEB)) return 0xFF55B9FF;
-			if (info.hasCapability(AddonCapability.STREMIO)) return 0xFFAA83FF;
+			if (info.hasCapability(AddonCapability.TV)) return SYSTEM_BLUE;
+			if (info.hasCapability(AddonCapability.YOUTUBE)) return SYSTEM_RED;
+			if (info.hasCapability(AddonCapability.RADIO)) return SYSTEM_ORANGE;
+			if (info.hasCapability(AddonCapability.PODCAST)) return SYSTEM_PURPLE;
+			if (info.hasCapability(AddonCapability.AUDIOBOOK)) return SYSTEM_INDIGO;
+			if (info.hasCapability(AddonCapability.WEB)) return SYSTEM_TEAL;
+			if (info.hasCapability(AddonCapability.STREMIO)) return SYSTEM_INDIGO;
 		}
-		return 0xFF76DFC5;
+		return SYSTEM_BLUE;
 	}
 
 	public static int routeAccent(MainActivityDelegate activity) {
 		return destinationAccent(activity.getActiveNavItemId());
 	}
 
+	/** Düz, kenarlıksız iOS kartı; odakta sistem mavisi halka. */
 	public static Drawable card(Context context, int accent, boolean featured) {
+		int radius = featured ? FEATURED_RADIUS : CARD_RADIUS;
 		StateListDrawable states = new StateListDrawable();
-		states.addState(new int[]{android.R.attr.state_focused}, surface(context, accent, featured, true));
-		states.addState(new int[]{android.R.attr.state_selected}, surface(context, accent, featured, true));
-		states.addState(new int[]{android.R.attr.state_activated}, surface(context, accent, featured, true));
-		states.addState(new int[0], surface(context, accent, featured, false));
+		states.addState(new int[]{android.R.attr.state_focused}, surface(context, radius, true, false));
+		states.addState(new int[]{android.R.attr.state_selected}, surface(context, radius, false, true));
+		states.addState(new int[]{android.R.attr.state_activated}, surface(context, radius, false, true));
+		states.addState(new int[0], surface(context, radius, false, false));
+		return ripple(context, states, radius);
+	}
+
+	/** Ana ekrandaki büyük kısayollar: düz kart, CarPlay'deki gibi. */
+	public static Drawable launcher(Context context, int accent) {
+		return card(context, accent, true);
+	}
+
+	/** Uygulama simgesi gibi dolu, renkli yuvarlatılmış kare. */
+	public static Drawable badge(Context context, int accent) {
+		GradientDrawable shape = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+				new int[]{ColorUtils.blendARGB(accent, 0xFFFFFFFF, .12F), accent});
+		shape.setCornerRadius(dp(context, ICON_RADIUS));
+		return shape;
+	}
+
+	/** Liste öğelerinde, kanal logolarıyla çakışmayan yumuşak simge zemini. */
+	public static Drawable softBadge(Context context, int accent) {
+		GradientDrawable shape = new GradientDrawable();
+		shape.setColor(ColorUtils.setAlphaComponent(accent, 40));
+		shape.setCornerRadius(dp(context, ICON_RADIUS));
+		return shape;
+	}
+
+	private static Drawable ripple(Context context, Drawable content, int radius) {
 		GradientDrawable mask = new GradientDrawable();
 		mask.setColor(0xFFFFFFFF);
-		mask.setCornerRadius(dp(context, featured ? 26 : 20));
-		return new RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 55)), states, mask);
+		mask.setCornerRadius(dp(context, radius));
+		int pressed = isLight(context) ? 0x1F000000 : 0x2EFFFFFF;
+		return new RippleDrawable(ColorStateList.valueOf(pressed), content, mask);
 	}
 
-	public static Drawable launcher(Context context, int accent) {
-        StateListDrawable states = new StateListDrawable();
-        for (int[] state : new int[][]{new int[]{android.R.attr.state_focused},
-                new int[]{android.R.attr.state_selected}, new int[0]}) {
-            boolean focused = state.length != 0;
-            GradientDrawable surface = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                    new int[]{ColorUtils.blendARGB(0xFF071320, accent, .12F), 0xFF06090E});
-            surface.setCornerRadius(dp(context, 18));
-            surface.setStroke(Math.max(1, Math.round(dp(context, focused ? 2 : 1))),
-                    ColorUtils.setAlphaComponent(accent, focused ? 255 : 160));
-            states.addState(state, surface);
-        }
-        GradientDrawable mask = new GradientDrawable();
-        mask.setColor(0xFFFFFFFF);
-        mask.setCornerRadius(dp(context, 18));
-        return new RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 55)),
-                states, mask);
-    }
-
-    public static Drawable badge(Context context, int accent) {
+	private static Drawable surface(Context context, int radius, boolean focused, boolean selected) {
+		int base = color(context, com.google.android.material.R.attr.colorSecondary, 0xFF1C1C1E);
+		int raised = color(context, com.google.android.material.R.attr.colorSecondaryVariant, 0xFF2C2C2E);
+		int accent = color(context, androidx.appcompat.R.attr.colorAccent, SYSTEM_BLUE);
 		GradientDrawable shape = new GradientDrawable();
-		shape.setColor(ColorUtils.setAlphaComponent(accent, 28));
-		shape.setCornerRadius(dp(context, 28));
+		shape.setColor((focused || selected) ? raised : base);
+		shape.setCornerRadius(dp(context, radius));
+		if (focused) shape.setStroke(Math.round(dp(context, FOCUS_STROKE)), accent);
 		return shape;
 	}
 
-	private static Drawable surface(Context context, int accent, boolean featured, boolean focused) {
-		int base = color(context, com.google.android.material.R.attr.colorSecondary, 0xFF08131E);
-		GradientDrawable shape = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-				new int[]{ColorUtils.blendARGB(base, 0xFFFFFFFF, focused ? .22F : .14F),
-                        ColorUtils.setAlphaComponent(ColorUtils.blendARGB(base, accent, .13F), 220),
-                        ColorUtils.setAlphaComponent(base, 195)});
-        shape.setCornerRadius(dp(context, featured ? 26 : 20));
-        shape.setStroke(Math.max(1, Math.round(dp(context, focused ? 2 : 1))),
-                focused ? accent : 0x48FFFFFF);
-		return shape;
+	private static boolean isLight(Context context) {
+		int bg = color(context, android.R.attr.colorBackground, 0xFF000000);
+		return ColorUtils.calculateLuminance(bg) > .5;
 	}
 
 	public static int color(Context context, int attribute, int fallback) {

@@ -11,9 +11,7 @@
 
     <item android:id="@android:id/background">
         <shape>
-            <gradient android:angle="0"
-                android:startColor="@color/media_item"
-                android:endColor="?attr/colorPrimarySurface" />
+            <solid android:color="@color/media_item" />
 
             <corners android:radius="?attr/cornerRadius" />
         </shape>

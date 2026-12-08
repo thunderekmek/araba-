@@ -20,7 +20,7 @@ final class SmartTopCardBackgroundFactory {
 				com.google.android.material.R.attr.rippleColor
 		});
 		float radius = attrs.getDimension(0, 14F * density);
-		int borderColor = attrs.getColor(1, 0x857AA7FF);
+		int borderColor = attrs.getColor(1, 0x850A84FF);
 		ColorStateList rippleColor = attrs.getColorStateList(2);
 		attrs.recycle();
 		SmartTopCardBackgroundDrawable content =

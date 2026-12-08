@@ -95,7 +95,7 @@
                 android:letterSpacing="0.08"
                 android:maxLines="1"
                 android:text="@string/playback_live"
-                android:textColor="#FF6B63"
+                android:textColor="#FF453A"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>

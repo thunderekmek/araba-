@@ -19,8 +19,8 @@ import androidx.annotation.Nullable;
 final class SmartTopCardBackgroundDrawable extends Drawable {
 	private static final int ARTWORK_SOFT_EDGE_PX = 48;
 	private static final int ARTWORK_DIM_COLOR = 0x70000000;
-	private static final int ARTWORK_SCRIM_START = 0xCC070B11;
-	private static final int ARTWORK_SCRIM_END = 0xF0070B11;
+	private static final int ARTWORK_SCRIM_START = 0xCC000000;
+	private static final int ARTWORK_SCRIM_END = 0xF0000000;
 	private static final float[] SPECTRUM =
 			{0.20F, 0.46F, 0.74F, 0.38F, 0.88F, 0.58F, 0.30F, 0.68F, 0.42F};
 	private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -38,7 +38,7 @@ final class SmartTopCardBackgroundDrawable extends Drawable {
 	private Bitmap softenedArtwork;
 
 	SmartTopCardBackgroundDrawable(float density, SmartTopBackground.Kind kind) {
-		this(density, kind, 14F * density, 0x857AA7FF);
+		this(density, kind, 14F * density, 0x850A84FF);
 	}
 
 	SmartTopCardBackgroundDrawable(float density, SmartTopBackground.Kind kind,
@@ -104,7 +104,7 @@ final class SmartTopCardBackgroundDrawable extends Drawable {
 
 		if (renderedKind == SmartTopBackground.Kind.SOURCE_FALLBACK) {
 			paint.setShader(new LinearGradient(bounds.left, bounds.bottom, bounds.right, bounds.top,
-					0x2A7AA7FF, 0x007AA7FF, Shader.TileMode.CLAMP));
+					0x2A0A84FF, 0x000A84FF, Shader.TileMode.CLAMP));
 			canvas.drawRect(target, paint);
 			paint.setShader(null);
 		}
@@ -114,9 +114,9 @@ final class SmartTopCardBackgroundDrawable extends Drawable {
 			SmartTopBackground.Kind renderedKind) {
 		// Artwork stays atmospheric: uniformly softer/darker, with extra protection for Recent.
 		int start = (renderedKind == SmartTopBackground.Kind.ARTWORK) ?
-				ARTWORK_SCRIM_START : 0x42070B11;
+				ARTWORK_SCRIM_START : 0x42000000;
 		int end = (renderedKind == SmartTopBackground.Kind.ARTWORK) ?
-				ARTWORK_SCRIM_END : 0xE6070B11;
+				ARTWORK_SCRIM_END : 0xE6000000;
 		paint.setShader(new LinearGradient(bounds.left, 0F, bounds.right, 0F,
 				start, end, Shader.TileMode.CLAMP));
 		canvas.drawRect(target, paint);
@@ -159,7 +159,7 @@ final class SmartTopCardBackgroundDrawable extends Drawable {
 		float bottom = bounds.bottom - bounds.height() * 0.12F;
 		float maxHeight = bounds.height() * 0.62F;
 		paint.setShader(new LinearGradient(bounds.left, bounds.top, bounds.left + areaWidth,
-				bounds.bottom, 0x927AA7FF, 0x1F6AE6C8, Shader.TileMode.CLAMP));
+				bounds.bottom, 0x920A84FF, 0x1F0A84FF, Shader.TileMode.CLAMP));
 		for (int i = 0; i < SPECTRUM.length; i++) {
 			float left = bounds.left + gap + i * gap * 2F;
 			float top = bottom - maxHeight * SPECTRUM[i];
@@ -171,7 +171,7 @@ final class SmartTopCardBackgroundDrawable extends Drawable {
 
 	private void drawEmptyPattern(Canvas canvas, Rect bounds) {
 		float step = Math.max(24F, bounds.height() * 0.24F);
-		paint.setColor(0x127AA7FF);
+		paint.setColor(0x120A84FF);
 		paint.setStrokeWidth(Math.max(1F, borderWidthPx * 0.75F));
 		for (float x = bounds.left - bounds.height(); x < bounds.right; x += step) {
 			canvas.drawLine(x, bounds.bottom, x + bounds.height(), bounds.top, paint);
