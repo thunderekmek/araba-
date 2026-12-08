@@ -23,8 +23,8 @@ public class ControlPanelSeekView extends AppCompatSeekBar {
 	private static final float DEFAULT_TRANSPORT_START = 0.19F;
 	private static final float DEFAULT_TRANSPORT_END = 0.81F;
 	private static final int[] TRANSPORT_IDS = {
-			R.id.control_prev, R.id.control_rw, R.id.control_play_pause,
-			R.id.control_ff, R.id.control_next};
+			R.id.control_rw, R.id.control_prev, R.id.control_play_pause,
+			R.id.control_next, R.id.control_ff};
 	private ConstraintSet constraints;
 	private ConstraintSet constraintsNoSeek;
 	private int defaultTransportPadding = -1;
@@ -108,24 +108,24 @@ public class ControlPanelSeekView extends AppCompatSeekBar {
 		ControlPanelView panel = getPanel();
 		View showHide = panel.findViewById(R.id.show_hide_bars);
 		View menu = panel.findViewById(R.id.control_menu_button);
-		View prev = panel.findViewById(R.id.control_prev);
-		View next = panel.findViewById(R.id.control_next);
+		View rw = panel.findViewById(R.id.control_rw);
+		View ff = panel.findViewById(R.id.control_ff);
 		View favorite = panel.findViewById(R.id.control_favorite);
 
 		if (enabled) {
 			if (constraints == null) constraints = load(R.layout.control_panel_view);
 			constraints.applyTo(panel);
-			prev.setNextFocusLeftId(R.id.control_next);
+			rw.setNextFocusLeftId(R.id.control_ff);
 			showHide.setNextFocusLeftId(R.id.control_menu_button);
-			next.setNextFocusRightId(R.id.control_prev);
+			ff.setNextFocusRightId(R.id.control_rw);
 			favorite.setNextFocusRightId(R.id.control_menu_button);
 			menu.setNextFocusRightId(R.id.show_hide_bars);
 		} else {
 			if (constraintsNoSeek == null) constraintsNoSeek = load(R.layout.control_panel_view2);
 			constraintsNoSeek.applyTo(panel);
-			prev.setNextFocusLeftId(R.id.show_hide_bars);
+			rw.setNextFocusLeftId(R.id.show_hide_bars);
 			showHide.setNextFocusLeftId(R.id.control_menu_button);
-			next.setNextFocusRightId(R.id.control_prev);
+			ff.setNextFocusRightId(R.id.control_rw);
 			favorite.setNextFocusRightId(R.id.control_menu_button);
 			menu.setNextFocusRightId(R.id.show_hide_bars);
 		}

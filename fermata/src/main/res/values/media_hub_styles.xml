@@ -48,7 +48,7 @@
         <item name="strokeColor">?attr/boxStrokeColor</item>
     </style>
     <style name="MediaHub.ToolBar" parent="Theme.Utils.Base.ToolBarStyle">
-        <item name="size">48dp</item>
+        <item name="size">56dp</item>
         <item name="textAppearance">@style/MediaHub.ToolBarTitle</item>
     </style>
     <style name="MediaHub.ToolBarTitle" parent="Theme.Utils.Base.ToolBarTextAppearance">

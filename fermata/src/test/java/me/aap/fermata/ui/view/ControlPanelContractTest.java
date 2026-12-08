@@ -12,7 +12,7 @@ import org.junit.Test;
 
 public class ControlPanelContractTest {
 	private static final String[] TRANSPORT = {
-			"control_prev", "control_rw", "control_play_pause", "control_ff", "control_next"};
+			"control_rw", "control_prev", "control_play_pause", "control_next", "control_ff"};
 
 	@Test
 	public void fiveTransportButtonsKeepOneCenteredWeightedChainAndCarSafeHeight() throws Exception {
@@ -24,16 +24,20 @@ public class ControlPanelContractTest {
 				assertTrue(layoutName + " " + id, block.contains("android:layout_width=\"0dp\""));
 				assertTrue(layoutName + " " + id, block.contains(
 						"android:layout_height=\"@dimen/control_panel_transport_height\""));
-				assertTrue(layoutName + " " + id,
-						block.contains("app:layout_constraintHorizontal_weight=\"1\""));
+				// Ergonomi: oynat/duraklat en geniş, sık kullanılan önceki/sonraki ona bitişik,
+				// nadir kullanılan geri/ileri sarma kenarlarda ve daha dar.
+				String weight = "control_play_pause".equals(id) ? "1.4" :
+						("control_rw".equals(id) || "control_ff".equals(id)) ? "0.8" : "1";
+				assertTrue(layoutName + " " + id, block.contains(
+						"app:layout_constraintHorizontal_weight=\"" + weight + "\""));
 				assertTrue(layoutName + " " + id, block.contains("android:padding=\"16dp\""));
 				int index = layout.indexOf("@+id/" + id);
 				assertTrue(index > previous);
 				previous = index;
 			}
-			assertTrue(viewBlock(layout, "control_prev").contains(
+			assertTrue(viewBlock(layout, "control_rw").contains(
 					"app:layout_constraintStart_toStartOf=\"@id/control_panel_transport_start\""));
-			assertTrue(viewBlock(layout, "control_next").contains(
+			assertTrue(viewBlock(layout, "control_ff").contains(
 					"app:layout_constraintEnd_toEndOf=\"@id/control_panel_transport_end\""));
 			assertTrue(layout.contains("app:layout_constraintGuide_percent=\"0.19\""));
 			assertTrue(layout.contains("app:layout_constraintGuide_percent=\"0.81\""));
@@ -42,10 +46,10 @@ public class ControlPanelContractTest {
 	}
 
 	@Test
-	public void panelGeometryIsOneFixed76DpLayoutInEveryState() throws Exception {
+	public void panelGeometryIsOneFixed88DpLayoutWithCarSafe76DpTargets() throws Exception {
 		String dimensions = resource("values/dimens.xml");
-		assertTrue(dimensions.contains("name=\"control_panel_height\">76dp"));
-		assertTrue(dimensions.contains("name=\"control_panel_transport_height\">64dp"));
+		assertTrue(dimensions.contains("name=\"control_panel_height\">88dp"));
+		assertTrue(dimensions.contains("name=\"control_panel_transport_height\">76dp"));
 		assertTrue(dimensions.contains("name=\"control_panel_seek_track_height\">3dp"));
 		for (String layoutName : new String[]{"control_panel_view.xml", "control_panel_view2.xml"}) {
 			String layout = resource("layout/" + layoutName);
@@ -66,9 +70,9 @@ public class ControlPanelContractTest {
 		String dimensions = resource("values/dimens.xml");
 		String wideDimensions = resource("values-w840dp/dimens.xml");
 		String panel = source("ui/view/ControlPanelView.java");
-		assertTrue(dimensions.contains("name=\"control_panel_edge_action_size\">44dp"));
+		assertTrue(dimensions.contains("name=\"control_panel_edge_action_size\">56dp"));
 		assertTrue(dimensions.contains("name=\"control_panel_edge_action_padding\">8dp"));
-		assertTrue(wideDimensions.contains("name=\"control_panel_edge_action_size\">48dp"));
+		assertTrue(wideDimensions.contains("name=\"control_panel_edge_action_size\">60dp"));
 		assertTrue(panel.contains("R.dimen.control_panel_edge_action_size"));
 		assertTrue(panel.contains("setEdgeActionSize(R.id.show_hide_bars_icon"));
 		assertTrue(panel.contains("setEdgeActionSize(R.id.control_menu_button_icon"));
@@ -106,7 +110,7 @@ public class ControlPanelContractTest {
 	public void videoScrimIsOnly16DpTallerThanPanelAndFadesTo84PercentBlack()
 			throws Exception {
 		String dimensions = resource("values/dimens.xml");
-		assertTrue(dimensions.contains("name=\"control_panel_scrim_height\">92dp"));
+		assertTrue(dimensions.contains("name=\"control_panel_scrim_height\">104dp"));
 		String scrim = resource("drawable/control_panel_video_scrim.xml");
 		assertTrue(scrim.contains("<gradient"));
 		assertTrue(scrim.contains("android:startColor=\"#00000000\""));
