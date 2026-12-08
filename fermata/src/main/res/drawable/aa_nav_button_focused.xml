@@ -4,7 +4,7 @@
 	android:insetRight="8dp" android:insetBottom="8dp">
 	<shape android:shape="rectangle">
 		<solid android:color="?attr/colorPrimarySurface" />
-		<stroke android:width="2dp" android:color="?attr/colorOnPrimary" />
+		<stroke android:width="3dp" android:color="?attr/colorAccent" />
 		<corners android:radius="14dp" />
 	</shape>
 </inset>

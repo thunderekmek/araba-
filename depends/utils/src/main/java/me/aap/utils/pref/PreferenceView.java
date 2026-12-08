@@ -770,6 +770,8 @@ public class PreferenceView extends ConstraintLayout {
 		removeAllViews();
 		Context ctx = getContext();
 		inflate(ctx, layout, this);
+		// Araç ekranında rahat dokunma için satır yüksekliği en az 64dp.
+		setMinHeight(toIntPx(ctx, 64));
 
 		ImageView iconView = getIconView();
 		TextView titleView = getTitleView();

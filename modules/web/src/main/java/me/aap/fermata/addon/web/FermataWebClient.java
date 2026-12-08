@@ -838,7 +838,7 @@ public class FermataWebClient extends WebViewClientCompat {
 		MainActivityDelegate.getActivityDelegate(ctx).onSuccess(a -> {
 			if (view.getParent() == null) return;
 			a.createDialogBuilder(ctx)
-					.setTitle(android.R.drawable.ic_dialog_alert, R.string.web_page_load_failed)
+					.setTitle(me.aap.utils.R.drawable.warning, R.string.web_page_load_failed)
 					.setMessage(msg)
 					.setNegativeButton(android.R.string.ok, null)
 					.setPositiveButton(R.string.retry, (d, w) -> view.reload())

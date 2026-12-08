@@ -172,8 +172,8 @@
 
     <me.aap.fermata.ui.view.HomeButtonView
         android:id="@+id/persistent_home_button"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
         android:layout_margin="6dp"
         android:translationZ="200dp"
         app:layout_constraintTop_toBottomOf="@id/phone_header_divider"

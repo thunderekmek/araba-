@@ -113,7 +113,7 @@ public class TvFragment extends MediaLibFragment {
 		getMainActivity().getContextMenu().show(b -> {
 			b.setTitle(R.string.add_tv_source);
 			b.setSelectionHandler(this::sourceTypeSelected);
-			b.addItem(R.id.tv_quick_add_link, me.aap.fermata.R.drawable.m3u,
+			b.addItem(R.id.tv_quick_add_link, me.aap.fermata.R.drawable.link,
 					R.string.tv_quick_add_link);
 			b.addItem(me.aap.fermata.R.id.m3u_playlist, me.aap.fermata.R.drawable.m3u,
 					me.aap.fermata.R.string.m3u_playlist);
@@ -145,7 +145,7 @@ public class TvFragment extends MediaLibFragment {
 	}
 
 	private void addSourceByLink() {
-		UiUtils.queryText(getContext(), R.string.tv_quick_add_link, me.aap.fermata.R.drawable.m3u)
+		UiUtils.queryText(getContext(), R.string.tv_quick_add_link, me.aap.fermata.R.drawable.link)
 				.main().onCompletion((text, err) -> {
 					if ((err != null) || (text == null) || (getContext() == null)) return;
 					String url = TvPlaylistUrls.normalize(text);
@@ -238,7 +238,7 @@ public class TvFragment extends MediaLibFragment {
 						me.aap.fermata.R.string.delete).setData(h.getItem())
 				.setHandler(this::contextMenuItemSelected);
 		if (h.getItem() instanceof TvM3uItem) {
-			b.addItem(R.id.tv_copy_link, me.aap.fermata.R.drawable.m3u, R.string.tv_copy_link)
+			b.addItem(R.id.tv_copy_link, me.aap.fermata.R.drawable.link, R.string.tv_copy_link)
 					.setData(h.getItem()).setHandler(this::contextMenuItemSelected);
 		}
 		super.contributeToContextMenu(b, h);

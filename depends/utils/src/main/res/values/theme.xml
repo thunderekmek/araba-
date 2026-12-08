@@ -17,7 +17,7 @@
 
         <item name="rippleColor">#FFFFFF</item>
         <item name="boxStrokeColor">?attr/colorPrimaryDark</item>
-        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidth">2dp</item>
         <item name="cornerRadius">5dp</item>
         <item name="thumbTint">@color/thumb_color</item>
 
@@ -102,12 +102,12 @@
     </style>
 
     <style name="Theme.Utils.Base.FloatingButtonStyle" parent="Widget.MaterialComponents.FloatingActionButton">
-        <item name="borderWidth">2dp</item>
-        <item name="borderColor">?attr/colorOnPrimary</item>
-        <item name="borderFocusColor">?attr/colorAccent</item>
-        <item name="tint">?attr/colorOnPrimary</item>
-        <item name="backgroundTint">?attr/colorPrimary</item>
-        <item name="rippleColor">?colorAccent</item>
+        <item name="borderWidth">0dp</item>
+        <item name="borderColor">@android:color/transparent</item>
+        <item name="borderFocusColor">@android:color/white</item>
+        <item name="tint">@android:color/white</item>
+        <item name="backgroundTint">?attr/colorAccent</item>
+        <item name="rippleColor">#33FFFFFF</item>
     </style>
 
     <declare-styleable name="AlertDialog">

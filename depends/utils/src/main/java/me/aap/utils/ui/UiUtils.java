@@ -91,7 +91,7 @@ public class UiUtils {
 	public static Promise<Void> showAlert(Context ctx, String msg) {
 		Promise<Void> p = new Promise<>();
 		ActivityDelegate.get(ctx).createDialogBuilder(ctx)
-				.setTitle(android.R.drawable.ic_dialog_alert, android.R.string.dialog_alert_title)
+				.setTitle(R.drawable.warning, android.R.string.dialog_alert_title)
 				.setMessage(msg)
 				.setPositiveButton(android.R.string.ok, (d, i) -> p.complete(null))
 				.show();

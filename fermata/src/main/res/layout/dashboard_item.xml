@@ -64,7 +64,7 @@
     <LinearLayout
         android:id="@+id/dashboard_item_actions"
         android:layout_width="wrap_content"
-        android:layout_height="48dp"
+        android:layout_height="56dp"
         android:gravity="center"
         android:orientation="horizontal"
         android:visibility="gone"
@@ -74,35 +74,35 @@
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/dashboard_action_play_pause"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:background="@drawable/focusable_shape_transparent"
             android:contentDescription="@string/action_play_pause"
-            android:padding="16dp"
+            android:padding="17dp"
             android:scaleType="fitCenter"
             app:srcCompat="@drawable/play_pause"
             app:tint="?attr/colorOnSecondary" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/dashboard_action_favorite"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/focusable_shape_transparent"
             android:contentDescription="@string/favorites_add"
-            android:padding="16dp"
+            android:padding="17dp"
             android:scaleType="fitCenter"
             app:srcCompat="@drawable/favorite"
             app:tint="?attr/colorOnSecondary" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/dashboard_action_back_to_list"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/focusable_shape_transparent"
             android:contentDescription="@string/dashboard_back_to_list"
-            android:padding="16dp"
+            android:padding="17dp"
             android:scaleType="fitCenter"
             app:srcCompat="@drawable/view_list"
             app:tint="?attr/colorOnSecondary" />
@@ -111,7 +111,7 @@
     <LinearLayout
         android:id="@+id/dashboard_item_edit_actions"
         android:layout_width="wrap_content"
-        android:layout_height="48dp"
+        android:layout_height="56dp"
         android:gravity="center"
         android:orientation="horizontal"
         android:visibility="gone"
@@ -121,22 +121,22 @@
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/dashboard_action_move_earlier"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:background="@drawable/focusable_shape_transparent"
             android:contentDescription="@string/move_left"
-            android:padding="16dp"
+            android:padding="17dp"
             android:scaleType="fitCenter"
             app:srcCompat="@drawable/move_left"
             app:tint="?attr/colorOnSecondary" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/dashboard_action_move_later"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:background="@drawable/focusable_shape_transparent"
             android:contentDescription="@string/move_right"
-            android:padding="16dp"
+            android:padding="17dp"
             android:scaleType="fitCenter"
             app:srcCompat="@drawable/move_right"
             app:tint="?attr/colorOnSecondary" />

@@ -552,7 +552,7 @@ public class YoutubeFragment extends WebBrowserFragment
 			ImageButton fullScreen = addButton(tb, R.drawable.fullscreen, this, R.id.fullscreen);
 			ImageButton refresh = addButton(tb, me.aap.fermata.R.drawable.refresh, this,
 					me.aap.fermata.R.id.refresh);
-			int minSize = Math.round(48f * tb.getResources().getDisplayMetrics().density);
+			int minSize = Math.round(56f * tb.getResources().getDisplayMetrics().density);
 			fullScreen.setMinimumWidth(minSize);
 			fullScreen.setMinimumHeight(minSize);
 			refresh.setMinimumWidth(minSize);

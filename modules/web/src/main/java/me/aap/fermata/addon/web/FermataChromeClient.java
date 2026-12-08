@@ -87,7 +87,7 @@ public class FermataChromeClient extends WebChromeClient {
 	public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
 		Context ctx = view.getContext();
 		ActivityDelegate.get(ctx).createDialogBuilder(ctx)
-				.setTitle(android.R.drawable.ic_dialog_alert, android.R.string.dialog_alert_title)
+				.setTitle(me.aap.utils.R.drawable.warning, android.R.string.dialog_alert_title)
 				.setMessage(message)
 				.setPositiveButton(android.R.string.ok, (d, w) -> result.confirm())
 				.show();
