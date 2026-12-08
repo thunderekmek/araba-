@@ -23,20 +23,15 @@ public class TransportDrawableContractTest {
 			assertTrue(name, drawable.contains("android:viewportWidth=\"24\""));
 			assertTrue(name, drawable.contains("android:viewportHeight=\"24\""));
 		}
-		assertTrue(resource("drawable/prev.xml").contains(
-				"android:pathData=\"M6,6V18H8V6H6Z\""));
-		assertTrue(resource("drawable/next.xml").contains(
-				"android:pathData=\"M16,6V18H18V6H16Z\""));
-		assertTrue(resource("drawable/play.xml").contains(
-				"android:pathData=\"M8,5V19L19,12L8,5Z\""));
-		assertTrue(resource("drawable/pause.xml").contains(
-				"android:pathData=\"M6,5V19H10V5H6ZM14,5V19H18V5H14Z\""));
-		assertTrue(resource("drawable/rw.xml").contains(
-				"android:pathData=\"M11,6V18L3,12L11,6Z\""));
-		assertTrue(resource("drawable/ff.xml").contains(
-				"android:pathData=\"M13,6V18L21,12L13,6Z\""));
-		assertTrue(resource("drawable/stop.xml").contains(
-				"android:pathData=\"M6,6H18V18H6V6Z\""));
+		// Apple tarzı set: dolu ve yuvarlatılmış köşeli çizimler, çizgi (stroke) yok.
+		for (String name : DRAWABLES) {
+			String drawable = resource("drawable/" + name + ".xml");
+			assertTrue(name, drawable.contains("android:fillColor=\"#000000\""));
+			assertTrue(name, !drawable.contains("android:strokeColor"));
+		}
+		for (String name : new String[]{"prev", "rw", "play", "ff", "next"}) {
+			assertTrue(name, resource("drawable/" + name + ".xml").matches("(?s).*pathData=\"M[^\"]*c[^\"]*\".*"));
+		}
 	}
 
 	@Test

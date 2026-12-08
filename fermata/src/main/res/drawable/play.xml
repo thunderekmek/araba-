@@ -1,9 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mola Apple tarzı simge seti (özgün çizim) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-  <path
-      android:fillColor="#000000"
-      android:pathData="M8,5V19L19,12L8,5Z"/>
+    <path android:pathData="M7,5.7c0,-0.9 1,-1.45 1.75,-0.95l10.4,5.6c0.65,0.45 0.65,1.45 0,1.9l-10.4,5.6c-0.75,0.5 -1.75,-0.05 -1.75,-0.95z" android:fillColor="#000000" />
 </vector>

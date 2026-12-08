@@ -95,11 +95,11 @@ public class ControlPanelContractTest {
 			String badge = viewBlock(layout, "live_badge");
 			assertTrue(badge.contains("android:visibility=\"gone\""));
 			assertTrue(layout.contains("android:letterSpacing=\"0.08\""));
-			assertTrue(layout.contains("android:textColor=\"#FF6B63\""));
+			assertTrue(layout.contains("android:textColor=\"#FF453A\""));
 			assertFalse(layout.contains("android:animation"));
 		}
 		assertTrue(resource("drawable/control_panel_live_dot.xml").contains(
-				"android:color=\"#F4574F\""));
+				"android:color=\"#FF453A\""));
 	}
 
 	@Test

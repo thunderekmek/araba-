@@ -122,7 +122,7 @@ public class SmartTopBackgroundContractTest {
 		assertTrue(binder.contains("R.color.dashboard_smart_recent_icon_tint"));
 		assertTrue(binder.contains("view.setCompoundDrawableTintList(null)"));
 		String tint = resource("color/dashboard_smart_recent_icon_tint.xml");
-		assertTrue(tint.contains("android:color=\"#76DFC5\""));
+		assertTrue(tint.contains("android:color=\"#0A84FF\""));
 		assertFalse(tint.contains("state_activated"));
 	}
 
@@ -133,8 +133,8 @@ public class SmartTopBackgroundContractTest {
 		assertTrue(drawable.contains("softenedArtwork = soften(bitmap)"));
 		assertTrue(drawable.contains("ARTWORK_DIM_COLOR = 0x70000000"));
 		assertTrue(drawable.contains("drawArtworkDim(canvas)"));
-		assertTrue(drawable.contains("ARTWORK_SCRIM_START = 0xCC070B11"));
-		assertTrue(drawable.contains("ARTWORK_SCRIM_END = 0xF0070B11"));
+		assertTrue(drawable.contains("ARTWORK_SCRIM_START = 0xCC000000"));
+		assertTrue(drawable.contains("ARTWORK_SCRIM_END = 0xF0000000"));
 	}
 
 	private static int occurrences(String text, String value) {

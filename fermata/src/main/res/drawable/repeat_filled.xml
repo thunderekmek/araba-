@@ -1,11 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mola Apple tarzı simge seti (özgün çizim) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <path
-        android:fillColor="#FF000000"
-        android:strokeColor="#FF000000"
-        android:strokeWidth="1"
-        android:pathData="M7,7h10v3l4,-4 -4,-4v3L5,5v6h2L7,7zM17,17L7,17v-3l-4,4 4,4v-3h12v-6h-2v4z" />
+    <path android:pathData="M4,11.5V9.5A2.5,2.5 0 0 1 6.5,7H20" android:strokeColor="#000000" android:strokeWidth="1.9"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M17,4l3,3l-3,3" android:strokeColor="#000000" android:strokeWidth="1.9"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M20,12.5v2A2.5,2.5 0 0 1 17.5,17H4" android:strokeColor="#000000" android:strokeWidth="1.9"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M7,20l-3,-3l3,-3" android:strokeColor="#000000" android:strokeWidth="1.9"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M10.85,22.4a1.15,1.15 0 1 0 2.3,0a1.15,1.15 0 1 0 -2.3,0z" android:fillColor="#000000" />
 </vector>

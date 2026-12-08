@@ -766,8 +766,6 @@ public class DashboardFragment extends MainActivityFragment
 		}
 
 		private void bindHeroArt(ItemHolder holder, DashboardCard card) {
-            AddonUiMetadata.Role role = card.item.addonInfo == null ? null :
-                    AddonUiMetadata.role(card.item.addonInfo);
             if (holder.heroBadge != null) holder.heroBadge.setVisibility(View.GONE);
             View arrow = holder.itemView.findViewById(R.id.dashboard_hero_arrow);
             if (arrow != null) {
@@ -775,14 +773,13 @@ public class DashboardFragment extends MainActivityFragment
                 android.graphics.drawable.GradientDrawable circle =
                         new android.graphics.drawable.GradientDrawable();
                 circle.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-                circle.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 65));
-                circle.setStroke(Math.max(1, (int) ctx.getResources().getDisplayMetrics().density),
-                        androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 85));
+                circle.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 46));
                 arrow.setBackground(circle);
                 arrow.setVisibility(editMode ? View.GONE : View.VISIBLE);
             }
             holder.heroArt.setImageTintList(null);
-            holder.heroArt.setImageDrawable(DashboardArtwork.hero(ctx, role));
+            holder.heroArt.setImageDrawable(DashboardArtwork.hero(ctx, card.icon,
+                    MediaHubStyle.destinationAccent(card.item.id)));
 			holder.heroArt.setVisibility(editMode ? View.GONE : View.VISIBLE);
 		}
 
