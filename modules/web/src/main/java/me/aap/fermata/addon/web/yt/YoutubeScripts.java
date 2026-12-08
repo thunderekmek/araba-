@@ -30,6 +30,92 @@ final class YoutubeScripts {
 			})();
 			""";
 
+	/**
+	 * Apple (iOS/CarPlay) görünümü: yalnızca görsel stil. Oynatma, reklam engelleme ve
+	 * gezinme davranışına dokunmaz. YouTube sayfa yapısını değiştirirse etkisiz kalır.
+	 */
+	static final String APPLE_THEME_CSS = """
+			(function() {
+			  var cssId = 'mola-apple-theme-css';
+			  var css = [
+			    ':root, html { --mola-font: -apple-system, "SF Pro Text", "Helvetica Neue", Roboto, sans-serif; }',
+			    'html:not([dark]) {',
+			    '  --yt-spec-base-background: #F2F2F7 !important; --yt-spec-raised-background: #FFFFFF !important;',
+			    '  --yt-spec-menu-background: #FFFFFF !important; --yt-spec-text-primary: #000000 !important;',
+			    '  --yt-spec-text-secondary: #6C6C70 !important; --yt-spec-call-to-action: #007AFF !important;',
+			    '  --yt-spec-badge-chip-background: rgba(118,118,128,.12) !important; --mola-bar: rgba(249,249,249,.85);',
+			    '  --mola-card: #FFFFFF; --mola-sep: rgba(60,60,67,.18); --mola-accent: #007AFF; }',
+			    'html[dark] {',
+			    '  --yt-spec-base-background: #000000 !important; --yt-spec-raised-background: #1C1C1E !important;',
+			    '  --yt-spec-menu-background: #2C2C2E !important; --yt-spec-general-background-a: #000000 !important;',
+			    '  --yt-spec-text-primary: #FFFFFF !important; --yt-spec-text-secondary: #98989F !important;',
+			    '  --yt-spec-call-to-action: #0A84FF !important; --yt-spec-badge-chip-background: rgba(118,118,128,.24) !important;',
+			    '  --yt-spec-10-percent-layer: rgba(84,84,88,.6) !important; --mola-bar: rgba(22,22,24,.85);',
+			    '  --mola-card: #1C1C1E; --mola-sep: rgba(84,84,88,.6); --mola-accent: #0A84FF; }',
+			    'body, ytm-app, #app { font-family: var(--mola-font) !important; -webkit-font-smoothing: antialiased; }',
+			    'html[dark] body, html[dark] ytm-app { background: #000 !important; }',
+			    /* Üst çubuk ve alt sekme çubuğu: yarı saydam, bulanık, ince çizgi */
+			    'ytm-mobile-topbar-renderer, .mobile-topbar-header, header.mobile-topbar-header {',
+			    '  background: var(--mola-bar) !important; -webkit-backdrop-filter: saturate(180%) blur(20px);',
+			    '  backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--mola-sep) !important; box-shadow: none !important; }',
+			    'ytm-pivot-bar-renderer, .pivot-bar-renderer {',
+			    '  background: var(--mola-bar) !important; -webkit-backdrop-filter: saturate(180%) blur(20px);',
+			    '  backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--mola-sep) !important; }',
+			    'ytm-pivot-bar-item-renderer .pivot-bar-item-title { font-size: 11px !important; font-weight: 500 !important; }',
+			    'ytm-pivot-bar-item-renderer [aria-selected="true"], ytm-pivot-bar-item-renderer .pivot-bar-item-tab[aria-selected="true"] { color: var(--mola-accent) !important; }',
+			    /* Kategori çipleri: iOS segment/kapsül görünümü */
+			    'ytm-chip-cloud-chip-renderer, yt-chip-cloud-chip-renderer { border-radius: 999px !important; }',
+			    'ytm-chip-cloud-chip-renderer .chip-container, ytm-chip-cloud-chip-renderer button {',
+			    '  border-radius: 999px !important; border: none !important; min-height: 36px !important;',
+			    '  padding: 0 16px !important; font-size: 15px !important; font-weight: 500 !important; }',
+			    'ytm-chip-cloud-chip-renderer[selected] .chip-container, ytm-chip-cloud-chip-renderer .selected {',
+			    '  background: var(--mola-accent) !important; color: #fff !important; }',
+			    /* Video kartları: yuvarlak köşeli küçük resimler, daha büyük başlıklar */
+			    'ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-compact-video-renderer { margin-bottom: 18px !important; }',
+			    '.media-item-thumbnail-container, ytm-thumbnail-cover, .video-thumbnail-container-large,',
+			    '.video-thumbnail-container-compact, yt-thumbnail-view-model, .yt-core-image, ytm-media-item a > div:first-child img {',
+			    '  border-radius: 14px !important; overflow: hidden !important; }',
+			    '.media-item-headline, .media-item-headline span, h3.media-item-headline, .compact-media-item-headline,',
+			    'yt-lockup-metadata-view-model h3, .yt-core-attributed-string--white-space-pre-wrap {',
+			    '  font-family: var(--mola-font) !important; letter-spacing: -0.2px; }',
+			    '.media-item-headline, .media-item-headline span, h3.media-item-headline { font-size: 17px !important; font-weight: 600 !important; line-height: 1.3 !important; }',
+			    '.media-item-byline, .YtmBadgeAndBylineRendererItemByline, ytm-badge-and-byline-renderer { font-size: 14px !important; color: var(--yt-spec-text-secondary) !important; }',
+			    /* Arama kutusu: iOS arama alanı */
+			    'ytm-searchbox input, .searchbox-input, input.searchbox-input {',
+			    '  border-radius: 10px !important; border: none !important; height: 40px !important; font-size: 17px !important;',
+			    '  background: rgba(118,118,128,.24) !important; padding: 0 12px !important; }',
+			    /* Düğmeler: kapsül */
+			    'ytm-button-renderer button, button.yt-spec-button-shape-next, .yt-spec-button-shape-next { border-radius: 999px !important; font-weight: 600 !important; }',
+			    'ytm-subscribe-button-renderer button, .yt-spec-button-shape-next--call-to-action { background: var(--mola-accent) !important; color: #fff !important; }',
+			    /* Menüler ve alt paneller */
+			    'ytm-menu-popup-renderer, bottom-sheet-container, .bottom-sheet-layout, ytm-bottom-sheet-renderer, .engagement-panel-section-list-background {',
+			    '  border-radius: 16px 16px 0 0 !important; background: var(--yt-spec-menu-background) !important; }',
+			    'ytm-menu-service-item-renderer, ytm-menu-navigation-item-renderer { font-size: 17px !important; min-height: 48px !important; }',
+			    /* İzleme sayfası: oynatıcı altı bilgi kartları */
+			    'ytm-slim-video-metadata-section-renderer, ytm-video-description-header-renderer, ytm-slim-owner-renderer {',
+			    '  background: transparent !important; }',
+			    'ytm-comments-entry-point-header-renderer, .slim-video-information-renderer + * ytm-comments-entry-point-header-renderer {',
+			    '  background: var(--mola-card) !important; border-radius: 14px !important; }'
+			  ].join('\\n');
+			  function inject() {
+			    var head = document.head || document.documentElement;
+			    if (!head) return;
+			    var s = document.getElementById(cssId);
+			    if (!s) {
+			      s = document.createElement('style');
+			      s.id = cssId;
+			      s.textContent = css;
+			    }
+			    if (s.parentNode !== head || head.lastElementChild !== s) head.appendChild(s);
+			  }
+			  inject();
+			  if (document.readyState === 'loading') {
+			    document.addEventListener('DOMContentLoaded', inject);
+			  }
+			  window.addEventListener('load', inject);
+			})();
+			""";
+
 	static final String ADBLOCK_CSS = """
 			(function() {
 			  var cssId = 'fermata-adblock-css';

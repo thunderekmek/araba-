@@ -33,7 +33,8 @@ public class YoutubeWebClient extends FermataWebClient {
 		MainActivityDelegate.get(view.getContext()).clearVoiceSelection();
 		if (view instanceof YoutubeWebView youtube) {
 			youtube.onMainFramePageStarted();
-			youtube.evaluateJavascript(YoutubeScripts.PREFER_H264 + YoutubeScripts.ADBLOCK_CSS + YoutubeScripts.NETWORK_ADBLOCK, null);
+			youtube.evaluateJavascript(YoutubeScripts.PREFER_H264 + YoutubeScripts.ADBLOCK_CSS + YoutubeScripts.APPLE_THEME_CSS +
+					YoutubeScripts.NETWORK_ADBLOCK, null);
 		}
 		super.onPageStarted(view, url, favicon);
 	}
@@ -69,6 +70,7 @@ public class YoutubeWebClient extends FermataWebClient {
 	@Override
 	public void onPageFinished(WebView view, String url) {
 		super.onPageFinished(view, url);
+		view.evaluateJavascript(YoutubeScripts.APPLE_THEME_CSS, null);
 		if ((view instanceof YoutubeWebView youtube) && youtube.acceptsPageCallback(url))
 			youtube.collectVoiceSearchResults(url);
 	}
