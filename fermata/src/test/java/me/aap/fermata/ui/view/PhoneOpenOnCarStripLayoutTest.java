@@ -30,7 +30,10 @@ public class PhoneOpenOnCarStripLayoutTest {
 		assertTrue(strip.contains("style=\"?attr/appSeekBarStyle\""));
 		assertTrue(strip.contains("app:layout_constraintStart_toStartOf=\"parent\""));
 		assertTrue(strip.contains("app:layout_constraintEnd_toEndOf=\"parent\""));
-		assertTrue(strip.contains("android:layout_height=\"228dp\""));
+		// Kompakt panel: içerik kadar yükseklik, kapak 48dp, oynatma tuşları kapakla aynı satırda.
+		assertTrue(strip.contains("android:layout_height=\"wrap_content\""));
+		assertTrue(strip.contains("@+id/phone_header_side_barrier"));
+		assertFalse(strip.contains("android:layout_height=\"228dp\""));
 
 		for (String layout : new String[] { "main_activity_left.xml", "main_activity_right.xml" }) {
 			String shell = resource(layout);
