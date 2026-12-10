@@ -732,7 +732,6 @@ public class MainActivityDelegate extends ActivityDelegate
 		if (phonePlaybackCarHeaderController != null) {
 			FermataActivity a = getAppActivity();
 			me.aap.fermata.ui.view.PhoneLandscapeShell.apply(a.findViewById(R.id.main_activity),
-					a.findViewById(R.id.phone_open_on_car_strip),
 					me.aap.fermata.ui.view.PhoneLandscapeShell.isLandscape(
 							a.getResources().getConfiguration()));
 			phonePlaybackCarHeaderController.refresh(getRuntimeHostMode(), isBarsHidden());

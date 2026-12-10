@@ -30,10 +30,13 @@ public class PhoneOpenOnCarStripLayoutTest {
 		assertTrue(strip.contains("style=\"?attr/appSeekBarStyle\""));
 		assertTrue(strip.contains("app:layout_constraintStart_toStartOf=\"parent\""));
 		assertTrue(strip.contains("app:layout_constraintEnd_toEndOf=\"parent\""));
-		// Kompakt panel: içerik kadar yükseklik, kapak 48dp, oynatma tuşları kapakla aynı satırda.
+		// Üst şerit tek satır; oynatma öğeleri gizli kapta (oynatma alttaki çubuktan yapılır).
 		assertTrue(strip.contains("android:layout_height=\"wrap_content\""));
-		assertTrue(strip.contains("@+id/phone_header_side_barrier"));
 		assertFalse(strip.contains("android:layout_height=\"228dp\""));
+		int playback = strip.indexOf("android:id=\"@+id/phone_header_playback\"");
+		assertTrue(playback > 0);
+		assertTrue(strip.indexOf("android:visibility=\"gone\"", playback) > playback);
+		assertTrue(strip.indexOf("@+id/phone_header_play_pause") > playback);
 
 		for (String layout : new String[] { "main_activity_left.xml", "main_activity_right.xml" }) {
 			String shell = resource(layout);

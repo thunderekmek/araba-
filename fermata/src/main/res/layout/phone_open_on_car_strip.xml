@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!--
-    Telefon üst paneli (kompakt). Tüm öğeler tek düzlemde durur; böylece yatay tutuşta
-    PhoneHeaderLayoutPolicy aynı öğeleri tek satıra taşıyabilir.
-    Dikey:  [AA durumu ............................ Araçta aç ◯]
-            [kapak] [başlık / alt başlık]      [⏮] [⏯] [⏭]
-            [00:13] [════════ ilerleme ════════] [17:57]
-    Yatay:  [kapak] [başlık / alt başlık] [⏮] [⏯] [⏭] [AA durumu / Araçta aç ◯]
-            [00:13] [════════════════ ilerleme ════════════════] [17:57]
+    Telefon üst şeridi: yalnızca Android Auto durumu ve "Araçta aç" anahtarı (tek satır).
+    Oynatma denetimleri alttaki oynatma çubuğundadır; eski üst panel öğeleri kodun beklediği
+    kimliklerle gizli bir kabın içinde tutulur ve gösterilmez.
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -16,9 +12,10 @@
     android:layout_height="wrap_content"
     android:background="?android:colorPrimary"
     android:paddingStart="12dp"
-    android:paddingTop="6dp"
+    android:paddingTop="4dp"
     android:paddingEnd="12dp"
     android:paddingBottom="4dp"
+    android:minHeight="36dp"
     android:visibility="gone">
 
     <!-- Üst satırın sabitleyicisi (dikey düzende AA satırının yerini tutar). -->
@@ -34,7 +31,7 @@
     <LinearLayout
         android:id="@+id/phone_header_aa_group"
         android:layout_width="wrap_content"
-        android:layout_height="24dp"
+        android:layout_height="28dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_constraintStart_toStartOf="parent"
@@ -84,139 +81,142 @@
             android:contentDescription="@string/phone_open_on_car_strip_title" />
     </LinearLayout>
 
-    <!-- Yatay düzende oynatma tuşları bu sınırın soluna dayanır. -->
-    <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/phone_header_side_barrier"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:barrierDirection="start"
-        app:constraint_referenced_ids="phone_header_aa_group,phone_header_open_on_car_group" />
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/phone_header_artwork"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="6dp"
-        android:background="?attr/colorPrimarySurface"
-        android:contentDescription="@null"
-        android:padding="8dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/audiotrack"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/phone_header_aa_group" />
-
-    <LinearLayout
-        android:id="@+id/phone_header_metadata"
+    <!-- Gizli: oynatma alttaki çubuktan yapılır. -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/phone_header_playback"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="8dp"
-        android:gravity="center_vertical"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="@id/phone_header_artwork"
-        app:layout_constraintEnd_toStartOf="@id/phone_header_transport"
-        app:layout_constraintStart_toEndOf="@id/phone_header_artwork"
-        app:layout_constraintTop_toTopOf="@id/phone_header_artwork">
-
-        <TextView
-            android:id="@+id/phone_header_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
-            android:maxLines="1"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textSize="17sp" />
-
-        <TextView
-            android:id="@+id/phone_header_subtitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="13sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/phone_header_transport"
-        android:layout_width="wrap_content"
-        android:layout_height="56dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toBottomOf="@id/phone_header_artwork"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/phone_header_artwork">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/phone_header_aa_group">
 
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/phone_header_previous"
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/phone_header_artwork"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="@drawable/focusable_shape_transparent"
-            android:contentDescription="@string/action_prev"
-            android:padding="12dp"
-            android:src="@drawable/prev"
-            app:tint="?attr/colorOnPrimary" />
+            android:layout_marginTop="6dp"
+            android:background="?attr/colorPrimarySurface"
+            android:contentDescription="@null"
+            android:padding="8dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/audiotrack"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/phone_header_play_pause"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
+        <LinearLayout
+            android:id="@+id/phone_header_metadata"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@id/phone_header_artwork"
+            app:layout_constraintEnd_toStartOf="@id/phone_header_transport"
+            app:layout_constraintStart_toEndOf="@id/phone_header_artwork"
+            app:layout_constraintTop_toTopOf="@id/phone_header_artwork">
+
+            <TextView
+                android:id="@+id/phone_header_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/phone_header_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/phone_header_transport"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="@id/phone_header_artwork"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/phone_header_artwork">
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/phone_header_previous"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/focusable_shape_transparent"
+                android:contentDescription="@string/action_prev"
+                android:padding="12dp"
+                android:src="@drawable/prev"
+                app:tint="?attr/colorOnPrimary" />
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/phone_header_play_pause"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/aa_play_button_bg"
+                android:contentDescription="@string/action_play"
+                android:padding="14dp"
+                android:src="@drawable/play"
+                app:tint="?android:attr/colorBackground" />
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/phone_header_next"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/focusable_shape_transparent"
+                android:contentDescription="@string/action_next"
+                android:padding="12dp"
+                android:src="@drawable/next"
+                app:tint="?attr/colorOnPrimary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/phone_header_elapsed"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:minWidth="40dp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/phone_header_artwork" />
+
+        <SeekBar
+            android:id="@+id/phone_header_progress"
+            style="?attr/appSeekBarStyle"
+            android:layout_width="0dp"
+            android:layout_height="28dp"
             android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp"
-            android:background="@drawable/aa_play_button_bg"
-            android:contentDescription="@string/action_play"
-            android:padding="14dp"
-            android:src="@drawable/play"
-            app:tint="?android:attr/colorBackground" />
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:splitTrack="false"
+            app:layout_constraintBottom_toBottomOf="@id/phone_header_elapsed"
+            app:layout_constraintEnd_toStartOf="@id/phone_header_duration"
+            app:layout_constraintStart_toEndOf="@id/phone_header_elapsed"
+            app:layout_constraintTop_toTopOf="@id/phone_header_elapsed" />
 
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/phone_header_next"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="@drawable/focusable_shape_transparent"
-            android:contentDescription="@string/action_next"
-            android:padding="12dp"
-            android:src="@drawable/next"
-            app:tint="?attr/colorOnPrimary" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/phone_header_elapsed"
-        android:layout_width="wrap_content"
-        android:layout_height="28dp"
-        android:layout_marginTop="4dp"
-        android:gravity="center_vertical"
-        android:minWidth="40dp"
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="12sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/phone_header_artwork" />
-
-    <SeekBar
-        android:id="@+id/phone_header_progress"
-        style="?attr/appSeekBarStyle"
-        android:layout_width="0dp"
-        android:layout_height="28dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="8dp"
-        android:paddingStart="0dp"
-        android:paddingEnd="0dp"
-        android:splitTrack="false"
-        app:layout_constraintBottom_toBottomOf="@id/phone_header_elapsed"
-        app:layout_constraintEnd_toStartOf="@id/phone_header_duration"
-        app:layout_constraintStart_toEndOf="@id/phone_header_elapsed"
-        app:layout_constraintTop_toTopOf="@id/phone_header_elapsed" />
-
-    <TextView
-        android:id="@+id/phone_header_duration"
-        android:layout_width="wrap_content"
-        android:layout_height="28dp"
-        android:gravity="center_vertical|end"
-        android:minWidth="40dp"
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="12sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/phone_header_elapsed" />
+        <TextView
+            android:id="@+id/phone_header_duration"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:gravity="center_vertical|end"
+            android:minWidth="40dp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/phone_header_elapsed" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
