@@ -733,7 +733,7 @@ public class MainActivityDelegate extends ActivityDelegate
 			FermataActivity a = getAppActivity();
 			me.aap.fermata.ui.view.PhoneLandscapeShell.apply(a.findViewById(R.id.main_activity),
 					me.aap.fermata.ui.view.PhoneLandscapeShell.isLandscape(
-							a.getResources().getConfiguration()));
+							getContext().getResources().getConfiguration()));
 			phonePlaybackCarHeaderController.refresh(getRuntimeHostMode(), isBarsHidden());
 		}
 	}
